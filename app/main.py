@@ -8,7 +8,7 @@ app = FastAPI()
 def index ():
     return "Hey! I'm FastAPI. Let's do a banking transaction"
 
-acc = Bank_Account("AZ10034", "Big Mike", "Checkings", 0.0, True, 2022)
+acc = Bank_Account("AZ10034", "Big Mike", "Checkings", 1000.0, True, 2022)
 
 @app.get("/bank-account/show-info")
 def show_account_info():
@@ -25,13 +25,29 @@ def deposit(amount: float):
         # "account_info": acc.show_account_info()
     }
 
-# Implement withdraw
+# Implementing for making a withdraw
 
-# Implement Transfer
+@app.get("/bank-account/withdraw")
+def withdraw(amount: float):
+    # make a withdrawal
+    acc.withdraw(amount)
+
+    return {
+        "message": "withdrawal successful",
+        "balance": acc.get_balance()
+    }
 
 
+# Implementing for making a Transfer 
+@app.get("/bank-account/transfer")
+def transfer(amount: float):
+    # make a withdrawal
+    acc.transfer(amount)
 
-
+    return {
+        "message": "Transfer successful",
+        "balance": acc.get_balance()
+    }
 
 
 

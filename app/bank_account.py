@@ -54,7 +54,7 @@ class Bank_Account:
     def transfer(self, amount):
         # for instances when the account is inactive:
         if self.active == False:
-            return "This account is inactive, hence not withrawal can be completed"
+            return "This account is inactive, hence no withrawal can be completed"
         else:
             if amount <= self.balance:
                 self.balance -= amount
