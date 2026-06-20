@@ -52,17 +52,15 @@ class Bank_Account:
                 return f"Amount withdrawn = {amount}"
 
     def transfer(self, amount):
-        # for instances when the account is inactive:
         if self.active == False:
             return "This account is inactive, hence no withrawal can be completed"
+        elif amount <= 0:
+            return "Invalid amount. Try again"
+        elif amount > self.balance:
+            return "Insufficient Funds"
         else:
-            if amount <= self.balance:
-                self.balance -= amount
-                return "Transfer was Successful"
-            elif amount <= 0:
-                return "Invalid amount. Try again"
-            else:
-                return "Insufficient Funds"
+            self.balance -= amount
+            return "Transfer was Successful"
     
     def makeAccountInactive(self):
         self.active =  False
